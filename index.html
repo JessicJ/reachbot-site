@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfbf6">
+  <title>ReachBot — Local media outreach for product launches</title>
+  <meta name="description" content="Plan media pitches, organize product facts and track editor replies in ReachBot, an open-source outreach workbench for MAH. Explore the local preview.">
+  <meta property="og:title" content="ReachBot — Great products deserve to be seen.">
+  <meta property="og:description" content="A local, open-source workbench for planning media outreach with MAH.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preload" href="assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="wing" x1="0" x2="1" y1="1" y2="0">
+        <stop stop-color="#a7c6ff"/><stop offset=".46" stop-color="#e4eeff"/><stop offset="1" stop-color="#649aff"/>
+      </linearGradient>
+      <linearGradient id="fold" x1="0" x2="1" y1="1" y2=".2">
+        <stop stop-color="#2244ab"/><stop offset="1" stop-color="#6095ff"/>
+      </linearGradient>
+      <linearGradient id="tip" x1="0" y1="0" x2=".85" y2="1">
+        <stop stop-color="#a7caff"/><stop offset=".53" stop-color="#639aff"/><stop offset="1" stop-color="#3061df"/>
+      </linearGradient>
+      <symbol id="airplane" viewBox="0 0 138 114">
+        <path fill="url(#wing)" d="M2 43 136 3 50 68Z"/>
+        <path fill="url(#fold)" d="m50 68 86-65-74 77-4 30Z"/>
+        <path fill="#163f9e" d="m58 110 4-30 24 12Z"/>
+        <path fill="url(#tip)" d="M62 80 136 3l-20 103Z"/>
+        <path fill="#fff" opacity=".55" d="m2 43 134-40L5 45zM62 80l74-77-73 78Z"/>
+      </symbol>
+      <symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 4v15c3 0 7 0 10 2 3-2 7-2 10-2V4c-3 0-7 0-10 2Zm0 0v15"/></symbol>
+      <symbol id="git" viewBox="0 0 24 24"><path d="M9 21v-3.6c-3.8 1.3-4.7-2.1-6.3-2.1M15 21v-3.7c0-1.4-.6-2-1-2.4 3.5-.4 6.7-1.8 6.7-6.4 0-1.5-.6-2.6-1.5-3.6.3-.9.4-2.1-.2-3.3-1.5 0-3 .9-3.8 1.5a12.5 12.5 0 0 0-6.4 0C8 2.5 6.5 1.6 5 1.6c-.6 1.2-.5 2.4-.2 3.3a5.1 5.1 0 0 0-1.5 3.6c0 4.6 3.2 6 6.7 6.4-.4.4-1 1-1 2.4"/></symbol>
+      <symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
+      <symbol id="document" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8m-8 4h6"/></symbol>
+      <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5.5 5.5"/></symbol>
+      <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+      <symbol id="reply" viewBox="0 0 24 24"><path d="M10 5 3 11l7 6v-4c5.4 0 9 1.9 11 6 0-7-3-10-11-10Z"/></symbol>
+      <symbol id="pencil" viewBox="0 0 24 24"><path d="M4 15 16 3a3.5 3.5 0 0 1 5 5L9 20l-7 2Zm10-10 5 5M4 15l5 5"/></symbol>
+      <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5.5V11c0 5 3.4 8.6 8.5 11 5.1-2.4 8.5-6 8.5-11V5.5Z"/><path d="m8.5 12 2.5 2.5 5-5"/></symbol>
+      <symbol id="screen" viewBox="0 0 24 24"><rect x="2" y="3.5" width="20" height="14" rx="2"/><path d="M12 18v3m-4 0h8"/></symbol>
+      <symbol id="archive" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="5" rx="1"/><path d="M4 9v10a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19V9M10 13h4"/></symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9v6m5-6v6"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="masthead">
+    <a class="brand" href="index.html" aria-label="ReachBot home"><img src="assets/logo.png" width="39" height="39" alt="">ReachBot</a>
+    <nav aria-label="Main">
+      <a href="#product">Product</a>
+      <a href="#difference">Why ReachBot</a>
+      <a href="faq/index.html">FAQ</a>
+      <a href="https://github.com/JessicJ/ReachBot">GitHub</a>
+    </nav>
+    <a class="button" href="getting-started/index.html">Get started <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+  </header>
+
+  <main>
+    <section class="hero wide" aria-labelledby="headline">
+      <div class="hero-text">
+        <p class="kicker">Open source <span>·</span> Local first <span>·</span> MIT license</p>
+        <h1 id="headline">Great products<br>deserve to <em>be seen.<svg viewBox="0 0 240 18" aria-hidden="true"><path d="M3 15Q93-2 235 8M53 15Q144 4 211 12"/></svg></em></h1>
+        <p class="tagline">Pitch the right editors. Keep track of every reply.</p>
+        <p class="lead">ReachBot is a local-first outreach workbench for MAH. Turn verified product details into pitches that match each publication’s language and style, then review replies alongside the original pitch.</p>
+        <div class="actions">
+          <a class="button" href="getting-started/index.html">Get started with ReachBot <svg class="icon" aria-hidden="true"><use href="#next"/></svg></a>
+          <a class="button secondary" href="#product"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>How it works</a>
+        </div>
+        <a class="github" href="https://github.com/JessicJ/ReachBot"><svg class="icon" aria-hidden="true"><use href="#git"/></svg>View on GitHub</a>
+      </div>
+
+      <svg class="postage" viewBox="0 0 620 552" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Round perforations along the four paper edges. -->
+          <pattern id="edge-x" width="18" height="12" patternUnits="userSpaceOnUse">
+            <circle r="4.4" cx="9" cy="6"/>
+          </pattern>
+          <pattern id="edge-y" width="12" height="18" patternUnits="userSpaceOnUse">
+            <circle r="4.4" cx="6" cy="9"/>
+          </pattern>
+          <mask id="perforations" x="-8" y="-8" width="376" height="448" maskUnits="userSpaceOnUse">
+            <rect width="360" height="432" fill="white"/>
+            <path fill="url(#edge-x)" transform="translate(0 -6)" d="M0 0h360v12H0z M0 432h360v12H0z"/>
+            <path fill="url(#edge-y)" transform="translate(-6)" d="M0 0h12v432H0z M360 0h12v432h-12z"/>
+          </mask>
+          <linearGradient id="blue-ink" x2=".3" y2="1">
+            <stop stop-color="#305fe7"/><stop offset=".65" stop-color="#184cce"/><stop offset="1" stop-color="#123eaf"/>
+          </linearGradient>
+          <pattern id="ink-dots" width="3.5" height="3.5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+            <circle cx="1" cy="1" r=".8" fill="#fffdf4"/>
+          </pattern>
+          <pattern id="land" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+            <path d="M0 0V4" stroke="#e3edff" stroke-width="2.9"/>
+          </pattern>
+          <clipPath id="globe-disc"><circle r="130"/></clipPath>
+          <path id="spark" d="M0-16C1-4 4-1 13 0 4 1 1 4 0 16-1 4-4 1-13 0-4-1-1-4 0-16Z"/>
+          <filter id="paper-shadow" x="-30%" y="-30%" width="160%" height="175%" color-interpolation-filters="sRGB">
+            <feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#122555" flood-opacity=".13"/>
+            <feDropShadow dx="3" dy="17" stdDeviation="18" flood-color="#383729" flood-opacity=".15"/>
+          </filter>
+          <filter id="plane-shadow" x="-25%" y="-30%" width="165%" height="175%" color-interpolation-filters="sRGB">
+            <feDropShadow dx="2" dy="13" stdDeviation="8" flood-color="#0a1c53" flood-opacity=".32"/>
+          </filter>
+          <path id="stamp-top" d="M-48 0a48 48 0 0 1 96 0"/>
+          <path id="stamp-bottom" d="M-57 0a57 57 0 0 0 114 0"/>
+          <path id="cancel-wave" d="M-179-14c34-17 55 17 90 0s51 12 81 0"/>
+        </defs>
+        <g transform="translate(122 58) rotate(9 180 216)" filter="url(#paper-shadow)">
+          <g mask="url(#perforations)">
+            <rect width="360" height="432" fill="#fffef9"/>
+            <rect x="17" y="17" width="326" height="398" fill="url(#blue-ink)"/>
+            <rect x="17" y="17" width="326" height="398" fill="url(#ink-dots)" opacity=".23"/>
+            <g stroke="#f9f8ef" fill="none">
+              <rect x="26" y="26" width="308" height="380" stroke-width="1.6"/>
+              <rect x="30" y="30" width="300" height="372" stroke-width=".65"/>
+              <path d="M30 70h300M30 356h300M30 360h300"/>
+            </g>
+            <g fill="#fffef1">
+              <text x="46" y="57" font-size="18" font-weight="610" letter-spacing="3.5">REACHBOT</text>
+              <use href="#spark" transform="translate(274 50) scale(.4)"/>
+              <use href="#spark" transform="translate(292 50) scale(.6)"/>
+              <use href="#spark" transform="translate(310 50) scale(.4)"/>
+              <text x="180" y="389" font-size="21" font-weight="640" text-anchor="middle" letter-spacing="6">AIR MAIL</text>
+              <path d="M45 376h53v1H45zM45 381h53v1H45zM45 386h53v1H45zM258 376h55v1h-55zM258 381h55v1h-55zM258 386h55v1h-55z"/>
+              <use href="#spark" transform="translate(63 105) scale(.85)"/>
+              <use href="#spark" transform="translate(83 94) scale(.35)"/>
+              <use href="#spark" transform="translate(302 312) scale(.8)"/>
+              <use href="#spark" transform="translate(284 333) scale(.38)"/>
+            </g>
+            <!-- Engraved globe centered on the Atlantic. -->
+            <g transform="translate(180 214) rotate(-22)" stroke="#deecff" fill="none">
+              <circle r="134" stroke-width=".9"/>
+              <circle r="130" stroke-width="2"/>
+              <g clip-path="url(#globe-disc)">
+                <g opacity=".62" stroke-width=".9">
+                  <ellipse rx="112" ry="130"/><ellipse rx="80" ry="130"/><ellipse rx="41" ry="130"/>
+                  <path d="M0-130V130M-130 0H130M-124-43Q0-17 124-43M-110-81Q0-52 110-81M-89-109Q0-82 89-109M-124 43Q0 69 124 43M-110 74Q0 108 110 74M-89 101Q0 136 89 101"/>
+                </g>
+                <g stroke-width="1.15" fill="url(#land)">
+                  <path d="m-138-71 28-40 56-23 8 17-18 11 7 13 17 5 15 22-13 8-11-1-15 14-7 1-7 9 1 12-9-5-2-12-8-2-8 13 4 15 13 8 2 10 13 9 13 1 2 6-16-1-18-13-9-13-12-1-14-22-11-6z"/>
+                  <path d="m-57 14 15-4 18 7 6 12 21 12 10 8-8 16-14 4-3 12-12 9-13 23-10-5 3-26-9-15-11-8-7-24 6-12z"/>
+                  <path d="m-32-122 35-4 17 10-12 10-7 20-15 6-6-14 2-11-16-7z"/>
+                  <path d="m60-121 54 24 29 56-6 59-16-6-8-20-2 21-15 11-13-19-10-4 5 18 19 14-21 16-3 21-17 18-13-3-9-23 1-15-6-9-1-18-14-5-11 3-13-16 1-26 16-15 20 1 13 8 17-1-6-9-11-9-6-8-6 2 1 11-8-7-7 1-5 6-10-4 1-13 10-1 1-9 11-5 9-13 11-2 1-12-11-7 12-15 10-4z"/>
+                  <path d="m76 74 7-8-2 17-8 9-4-2zM3-65l9-8 4 11-5 5-6-1zM-52-5l14 8-13-2z"/>
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+        <!-- A looping ink trail crosses the edge of the stamp. -->
+        <path d="M12 377C90 374 127 340 110 314c-25-38-77 21-23 29 48 8 116-39 156-74" stroke="#234aa7" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="7 8"/>
+        <path d="M128 340Q192 314 244 270" stroke="#fffdf4" fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 8"/>
+        <g filter="url(#plane-shadow)" stroke="#132e71" stroke-width="2.4" stroke-linejoin="round">
+          <path fill="#fffcf1" d="M187 225 574 70 327 273Z"/>
+          <path fill="#6993ef" d="m327 273 247-203-220 235-12 89Z"/>
+          <path fill="#133987" d="m342 394 12-89 64 25Z"/>
+          <path fill="#edf3ff" d="M354 305 574 70 495 374Z"/>
+          <path fill="#fffefa" stroke="none" d="m360 304 210-228-80 271Z"/>
+          <path fill="#a9c7ff" stroke="none" d="m194 225 364-147-233 182Z" opacity=".5"/>
+          <path fill="none" stroke="#fffcf1" stroke-width="2" d="m329 275 227-187"/>
+        </g>
+        <g transform="translate(441 424) rotate(-14)" fill="#bf522c" stroke="#bf522c">
+          <g fill="none" stroke-width="2.2" transform="translate(-62 -2)">
+            <use href="#cancel-wave"/><use href="#cancel-wave" y="10"/>
+            <use href="#cancel-wave" y="20"/><use href="#cancel-wave" y="30"/>
+          </g>
+          <circle r="69" fill="#fcfbf6" fill-opacity=".92" stroke-width="3.2"/>
+          <circle r="63.5" fill="none" stroke-width="1.2"/>
+          <circle r="42" fill="none" stroke-width="1.9"/>
+          <g class="postmark" stroke="none" text-anchor="middle" font-size="12.5" font-weight="680" letter-spacing="2.5">
+            <text><textPath href="#stamp-top" startOffset="50%">OPEN SOURCE</textPath></text>
+            <text><textPath href="#stamp-bottom" startOffset="50%">LOCAL FIRST</textPath></text>
+            <text y="9" font-size="27" letter-spacing="1.5">MIT</text>
+            <circle cx="-53" r="2.6"/><circle cx="53" r="2.6"/>
+            <use href="#spark" transform="translate(0 -23) scale(.42)"/>
+            <use href="#spark" transform="translate(0 23) scale(.42)"/>
+          </g>
+        </g>
+      </svg>
+    </section>
+
+    <section class="tour wide" id="product" aria-labelledby="tour-title">
+      <p class="eyebrow">How ReachBot works</p>
+      <h2 id="tour-title">From product page to <em>pitch.</em></h2>
+      <figure>
+        <div class="flow">
+          <svg class="connectors" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M250 252C380 252 348 170 470 170M712 170C855 170 820 250 958 250"/>
+            <path d="M953 296C910 478 286 478 241 294"/>
+          </svg>
+          <div class="source pane">
+            <div class="panel-head"><span class="tile mint"><svg class="icon" aria-hidden="true"><use href="#document"/></svg></span>Product facts</div>
+            <p class="product-name">Fieldnotes</p>
+            <p>Offline notes for photographers</p>
+            <div class="files"><span>Website</span><span>Screenshots</span></div>
+          </div>
+          <div class="workbench pane">
+            <div class="panel-head"><img width="32" height="32" src="assets/logo.png" alt="">ReachBot <span class="small-label">Preview</span></div>
+            <div class="work-step">
+              <span class="tile sky"><svg class="icon" aria-hidden="true"><use href="#search"/></svg></span>
+              <div><strong>Review an outlet</strong><p>Photography newsletter</p></div>
+            </div>
+            <div class="work-step">
+              <span class="tile violet"><svg class="icon" aria-hidden="true"><use href="#pencil"/></svg></span>
+              <div><strong>Draft a pitch</strong><p>Match the editor’s brief</p></div>
+            </div>
+            <div class="work-step">
+              <span class="tile peach"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg></span>
+              <div><strong>Track the thread</strong><p>Keep replies with the pitch</p></div>
+            </div>
+          </div>
+          <div class="reply pane">
+            <div class="panel-head"><span class="tile sky"><svg class="icon" aria-hidden="true"><use href="#reply"/></svg></span>Editor reply</div>
+            <p>“Could you send a screenshot of the offline view?”</p>
+            <span class="request">Needs you</span>
+          </div>
+        </div>
+        <figcaption>In the v0.9.0 preview, channel discovery is simulated and live email delivery is disabled.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section decisions" aria-labelledby="decisions-title">
+      <div class="split">
+        <p class="eyebrow">Who does what</p>
+        <div>
+          <h2 id="decisions-title">ReachBot drafts.<br><em>You</em> make the call.</h2>
+          <p class="body-copy">You confirm what’s true about your product. ReachBot uses those facts to prepare a pitch and flags missing material for you.</p>
+        </div>
+      </div>
+      <ol class="sequence">
+        <li><span class="tile"><svg class="icon" aria-hidden="true"><use href="#document"/></svg></span><small>You</small><strong>Verify product facts</strong></li>
+        <li><span class="tile"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg></span><small>ReachBot</small><strong>Adapt the pitch</strong></li>
+        <li><span class="tile"><svg class="icon" aria-hidden="true"><use href="#pencil"/></svg></span><small>You</small><strong>Review the draft</strong></li>
+        <li><span class="tile"><svg class="icon" aria-hidden="true"><use href="#archive"/></svg></span><small>ReachBot</small><strong>Keep the history</strong></li>
+      </ol>
+    </section>
+
+    <section class="section compare" id="difference" aria-labelledby="difference-title">
+      <div class="section-top">
+        <p class="eyebrow">Why ReachBot</p>
+        <h2 id="difference-title">What happens <em>after the pitch?</em></h2>
+      </div>
+      <table aria-labelledby="difference-title">
+        <thead><tr><td></td><th scope="col">Spreadsheet</th><th scope="col">Mail merge</th><th scope="col"><img src="assets/logo.png" width="24" height="24" alt="">ReachBot</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Start with</th><td>A list of contacts</td><td>A recipient list and template</td><td>Verified product facts</td></tr>
+          <tr><th scope="row">Tailor the pitch</th><td>Notes in each row</td><td>Personalized fields</td><td>Outlet style and local language</td></tr>
+          <tr><th scope="row">Handle replies</th><td>Update the status by hand</td><td>Check a separate inbox</td><td>See the pitch and reply together</td></tr>
+          <tr><th scope="row">Decide what’s next</th><td>Check reminder dates</td><td>Review the next batch</td><td>Review open tasks and opt-outs</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section examples" aria-labelledby="examples-title">
+      <div class="section-top">
+        <p class="eyebrow">Use cases</p>
+        <h2 id="examples-title">One launch, <em>many audiences.</em></h2>
+      </div>
+      <div class="scenarios">
+        <article>
+          <span>01</span>
+          <h3>Enter a new market</h3>
+          <p>Keep the product facts consistent while adapting your pitch to a local publication’s language and editorial style.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>Pitch a newsletter</h3>
+          <p>Turn a feature into a story for a specific readership. Keep the draft and the editor’s request for screenshots together.</p>
+          <a href="example/index.html">See the Fieldnotes example <svg class="icon" aria-hidden="true"><use href="#next"/></svg></a>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>Manage several products</h3>
+          <p>Give each product its own facts, media library and schedule. Switch projects without mixing up pitches or assets.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wide control" aria-labelledby="control-title">
+      <div>
+        <p class="eyebrow">Local control</p>
+        <h2 id="control-title">Your outreach,<br>on your machine.</h2>
+        <p class="body-copy">Keep drafts and history locally. Pause a schedule at any time. ReachBot checks for duplicate pitches and respects opt-outs.</p>
+      </div>
+      <div class="local-path">
+        <div><svg class="icon" aria-hidden="true"><use href="#screen"/></svg>Local project</div>
+        <svg class="icon" aria-hidden="true"><use href="#next"/></svg>
+        <div><svg class="icon" aria-hidden="true"><use href="#shield"/></svg>Opt-out check</div>
+        <svg class="icon" aria-hidden="true"><use href="#next"/></svg>
+        <div><svg class="icon" aria-hidden="true"><use href="#archive"/></svg>Activity log</div>
+        <span><svg class="icon" aria-hidden="true"><use href="#pause"/></svg>Pause anytime</span>
+      </div>
+    </section>
+
+    <section class="wide closing" aria-labelledby="closing-title">
+      <p class="eyebrow">Get started with ReachBot</p>
+      <h2 id="closing-title">Plan your first<br>media pitch.</h2>
+      <div class="actions">
+        <a class="button secondary" href="getting-started/index.html">Get started <svg class="icon" aria-hidden="true"><use href="#next"/></svg></a>
+        <a class="github" href="https://github.com/JessicJ/ReachBot">View on GitHub <svg class="icon" aria-hidden="true"><use href="#git"/></svg></a>
+      </div>
+      <svg class="plane send" aria-hidden="true" viewBox="0 0 138 114"><use href="#airplane"/></svg>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand" href="index.html" aria-label="ReachBot home"><img src="assets/logo.png" width="32" height="32" alt="">ReachBot</a>
+    <div><a href="https://github.com/JessicJ/ReachBot">Open source</a><span>·</span><span>Local first</span><span>·</span><a href="https://github.com/JessicJ/ReachBot/blob/main/LICENSE">MIT license</a></div>
+    <span>© 2026 ReachBot</span>
+  </footer>
+</body>
+</html>

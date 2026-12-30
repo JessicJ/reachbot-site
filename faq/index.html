@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfbf6">
+  <title>ReachBot FAQ — Setup, privacy and outreach</title>
+  <meta name="description" content="Learn how ReachBot works with MAH, what the project includes, how your data is stored and how outreach stays under your control.">
+  <link rel="icon" href="../assets/logo.png" type="image/png">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../guides.css">
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="../index.html" aria-label="ReachBot home"><img src="../assets/logo.png" width="39" height="39" alt="">ReachBot</a>
+    <nav aria-label="Main">
+      <a href="../index.html#product">Product</a>
+      <a href="../index.html#difference">Why ReachBot</a>
+      <a href="../faq/index.html" aria-current="page">FAQ</a>
+      <a href="https://github.com/JessicJ/ReachBot">GitHub</a>
+    </nav>
+    <a class="button" href="../getting-started/index.html">Get started <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+  </header>
+  <main class="guide" id="main">
+    <header class="guide-heading">
+      <p class="eyebrow">ReachBot FAQ</p>
+      <h1>Frequently asked <em>questions</em></h1>
+      <p class="guide-lead">What the preview includes, how to run it and where your outreach data lives.</p>
+    </header>
+    <div class="guide-questions">
+      <details>
+        <summary>What is ReachBot, and who is it for?<span aria-hidden="true">+</span></summary>
+        <p>ReachBot is an open-source, local-first product outreach workbench for MAH. It helps founders and small teams organize product facts, research media opportunities, prepare tailored pitches and keep track of replies across multiple products. The official project is <a href="https://github.com/JessicJ/ReachBot">JessicJ/ReachBot on GitHub</a>.</p>
+      </details>
+      <details>
+        <summary>Do I need MAH?<span aria-hidden="true">+</span></summary>
+        <p>Yes. ReachBot is packaged as a MAH project. Install <a href="https://mah.bot/download?utm_source=reachbot&amp;utm_medium=website&amp;utm_campaign=reachbot">MAH</a>, download and unzip ReachBot, then choose <strong>Open Project</strong> in MAH. The <a href="../getting-started/index.html">setup guide</a> walks through each step.</p>
+      </details>
+      <details>
+        <summary>Will downloading it start sending emails?<span aria-hidden="true">+</span></summary>
+        <p>No. Live mailbox delivery is disabled in the packaged v0.9.0 release. Opening the workbench or exploring its tabs sends no outreach. A future live integration would need mailbox configuration and your explicit authorization.</p>
+      </details>
+      <details>
+        <summary>What can I explore in the public package?<span aria-hidden="true">+</span></summary>
+        <p>The v0.9.0 package lets you explore the outreach workbench with simulated channel discovery. Live mailbox delivery is disabled. Directories and app stores are reserved for future integrations. Read the <a href="https://github.com/JessicJ/ReachBot/releases/tag/v0.9.0">release notes</a> for the package’s requirements and limits.</p>
+      </details>
+      <details>
+        <summary>Where does my data go?<span aria-hidden="true">+</span></summary>
+        <p>The workbench saves product facts, outreach records and reports locally in SQLite outside the repository. Browser storage holds interface preferences. Copies with the same project ID under one computer account may share existing workbench data. MAH and any configured agents may send task content to their external services, so review your setup before using private material.</p>
+      </details>
+      <details>
+        <summary>How are replies and follow-ups handled?<span aria-hidden="true">+</span></summary>
+        <p>The outreach workflow is designed to track linked email threads and distinguish editor replies from bounces and automatic responses. It allows at most one follow-up. An editor reply, an opt-out or your direct reply stops automatic follow-up. You can explore this workflow in the package, where live mailbox delivery remains disabled.</p>
+      </details>
+      <details>
+        <summary>Can I work with multiple products and languages?<span aria-hidden="true">+</span></summary>
+        <p>Yes. Products have their own facts, assets and distribution schedules. The workbench supports English, Simplified Chinese, Japanese and German. Interface language is independent from pitch language, and original editor messages retain their wording.</p>
+      </details>
+      <details>
+        <summary>Is ReachBot free and open source?<span aria-hidden="true">+</span></summary>
+        <p>ReachBot is published under the <a href="https://github.com/JessicJ/ReachBot/blob/main/LICENSE">MIT license</a>. You can inspect and extend the source. Check MAH and any agent, model, search or email services you choose for their own subscriptions, usage limits and charges.</p>
+      </details>
+    </div>
+    <div class="guide-actions">
+      <a class="button" href="../getting-started/index.html">Get started with ReachBot <span aria-hidden="true">&rarr;</span></a>
+      <a class="guide-text-link" href="https://github.com/JessicJ/ReachBot/issues">Ask on GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </main>
+  <footer class="footer">
+    <a class="brand" href="../index.html" aria-label="ReachBot home"><img src="../assets/logo.png" width="32" height="32" alt="">ReachBot</a>
+    <div><a href="https://github.com/JessicJ/ReachBot">Open source</a><span>·</span><span>Local first</span><span>·</span><a href="https://github.com/JessicJ/ReachBot/blob/main/LICENSE">MIT license</a>
+    </div>
+    <span>© 2026 ReachBot</span>
+  </footer>
+</body>
+</html>
